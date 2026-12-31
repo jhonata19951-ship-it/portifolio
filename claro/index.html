@@ -95,32 +95,44 @@ nav a.ativo{background:var(--tinta);color:var(--papel)}
 .galeria{padding:80px 0 40px}
 .galeria .topo{margin-bottom:30px}
 .pista{display:flex;flex-direction:column;gap:90px}
-.painel{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center}
-.painel .n{font-size:clamp(70px,9vw,140px);font-weight:800;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--tinta);opacity:.18}
+.painel{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center;position:relative}
+/* número do projeto: marca d'água atrás do monitor, sem ocupar espaço no texto */
+.painel .n{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-58%);z-index:-1;pointer-events:none;font-size:clamp(140px,24vw,340px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--tinta);opacity:.12}
+.painel .kicker{margin-bottom:4px}
 ul{list-style:none;margin-top:20px}
 li{position:relative;padding-left:26px;margin:9px 0;font-size:17px}
 li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:11px;border-radius:2px;background:var(--barras)}
 .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:2px;background:var(--tinta);color:var(--papel)}
 .tag.m{background:var(--b3);color:#0f2a17}
-.monitor{background:var(--monitor);border-radius:20px;padding:10px;box-shadow:0 30px 60px #16171c2e;transform-style:preserve-3d;will-change:transform}
+.monitor{position:relative;z-index:1;background:var(--monitor);border-radius:20px;padding:10px;box-shadow:0 30px 60px #16171c2e;transform-style:preserve-3d;will-change:transform}
 .monitor .fv{border-radius:12px;overflow:hidden;background:#070a12;position:relative;aspect-ratio:16/9}
 .monitor video{width:100%;height:100%;object-fit:cover}
 .monitor video.tr{mix-blend-mode:screen;object-fit:contain}
 .monitor .rod{color:#9aa0ad;padding:10px 6px 2px;font-size:13px}
-.contador{font-size:clamp(56px,7vw,96px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:18px}
-.selo{display:inline-flex;gap:8px;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);font-size:15px;color:var(--mut)}
-.selo b{color:var(--tinta)}
-@media(max-width:900px){.painel{grid-template-columns:1fr;gap:26px}}
+.contador{display:flex;align-items:center;gap:16px;font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:14px}
+.contador .un{font-size:16px;font-weight:700;letter-spacing:0;line-height:1.3}
+.contador .un small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+@media(max-width:900px){.painel{grid-template-columns:1fr;gap:26px}.painel .n{top:-18px;right:0;transform:none;font-size:130px}}
 
 /* versão horizontal (ativada por script no computador) */
 .galeria.horiz{padding:0}
-.galeria.horiz .fixo{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:70px}
+/* faixa segura: o painel fica entre o menu (em cima) e a barra de contagem (embaixo) */
+.galeria.horiz .fixo{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:96px 0 80px}
 .galeria.horiz .pista{flex-direction:row;gap:0;width:max-content;max-width:none;margin:0;padding:0;will-change:transform}
 .galeria.horiz .painel{width:var(--vw,100vw);padding:0 max(5vw,40px);grid-template-columns:5fr 7fr}
-.galeria.horiz .topo{position:absolute;top:92px;left:max(4vw,20px);margin:0}
+.galeria.horiz .topo{display:none}
+/* no trilho horizontal, textos e vídeo se ajustam também à altura da tela (notebooks baixos) */
+.galeria.horiz .painel{max-height:100%}
+.galeria.horiz h2{font-size:clamp(30px,min(4.6vw,7.2vh),68px);margin:8px 0 12px}
+.galeria.horiz .lead{font-size:clamp(15px,min(1.4vw,2.3vh),20px)}
+.galeria.horiz ul{margin-top:min(18px,2vh)}
+.galeria.horiz li{font-size:clamp(14px,min(1.3vw,2.1vh),17px);margin:min(9px,.9vh) 0}
+.galeria.horiz .contador{font-size:clamp(38px,min(5.6vw,8.5vh),84px);margin-top:min(14px,1.5vh)}
+.galeria.horiz .monitor{width:100%;max-width:calc((100vh - 240px) * 1.7778 + 20px);justify-self:end}
 .contagem{position:absolute;bottom:34px;left:max(4vw,20px);right:max(4vw,20px);display:none;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--mut)}
 .galeria.horiz .contagem{display:flex}
 .contagem .trilho{flex:1;height:3px;background:var(--linha);border-radius:3px;overflow:hidden}
+.contagem .rot{margin-left:14px;white-space:nowrap}
 .contagem .trilho i{display:block;height:100%;background:var(--barras);transform-origin:0 50%;transform:scaleX(0)}
 
 /* grade de programas acendendo como tally */
@@ -214,6 +226,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="tarjas">
       <div class="txt">
         <div class="n" aria-hidden="true">01</div>
+        <div class="mono kicker">Projeto 01 de 08</div>
         <h2>Tarjas Eleitorais</h2>
         <p class="lead">Inovação de 2026. Antes não existia tarja de apuração em tempo real na programação; agora o resultado entra sobre o que está no ar, sem interromper.</p>
         <ul>
@@ -229,10 +242,10 @@ footer p{color:var(--mut2)}
     <article class="painel" id="eleicoes">
       <div class="txt">
         <div class="n" aria-hidden="true">02</div>
+        <div class="mono kicker">Projeto 02 de 08</div>
         <h2>Apuração Eleições Gerais</h2>
         <p class="lead">Resultado completo, do Brasil a qualquer cidade, com mapa colorido por quem lidera.</p>
-        <div class="contador"><b data-odo="5569" aria-label="5.569 municípios">5.569</b></div>
-        <div class="selo"><b>municípios</b> navegáveis num clique</div>
+        <div class="contador"><b data-odo="5569" aria-label="5.569 municípios">5.569</b><span class="un">municípios<small>navegáveis num clique</small></span></div>
         <ul>
           <li>Mapa colorido por município <span class="tag">NOVO</span></li>
           <li>Brancos, nulos, comparecimento e abstenção</li>
@@ -245,6 +258,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="programacao">
       <div class="txt">
         <div class="n" aria-hidden="true">03</div>
+        <div class="mono kicker">Projeto 03 de 08</div>
         <h2>Programação Diária</h2>
         <p class="lead">Antes, cada programa tinha seu projeto e o texto era digitado no título do vMix. Agora, uma central só cuida de todos.</p>
         <ul>
@@ -259,6 +273,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="carnaval">
       <div class="txt">
         <div class="n" aria-hidden="true">04</div>
+        <div class="mono kicker">Projeto 04 de 08</div>
         <h2>Carnaval 2027</h2>
         <p class="lead">Arte própria da emissora para a apuração do Carnaval de Manaus, com espaço para patrocinadores.</p>
         <ul>
@@ -274,6 +289,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="parintins">
       <div class="txt">
         <div class="n" aria-hidden="true">05</div>
+        <div class="mono kicker">Projeto 05 de 08</div>
         <h2>Parintins 2027</h2>
         <p class="lead">A emissora passa a controlar o ritmo da revelação das notas, boi por boi, ao vivo.</p>
         <ul>
@@ -289,6 +305,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="sorteio-tv">
       <div class="txt">
         <div class="n" aria-hidden="true">06</div>
+        <div class="mono kicker">Projeto 06 de 08</div>
         <h2>Sorteio da TV</h2>
         <p class="lead">Feito para a reunião geral da emissora: cada pessoa se cadastra pelo celular e o ganhador aparece no telão.</p>
         <ul>
@@ -304,6 +321,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="sorteio-carnaval">
       <div class="txt">
         <div class="n" aria-hidden="true">07</div>
+        <div class="mono kicker">Projeto 07 de 08</div>
         <h2>Sorteio do Carnaval</h2>
         <p class="lead">O telão que revela a ordem de desfile das escolas de samba do Carnaval de Manaus 2027.</p>
         <ul>
@@ -318,6 +336,7 @@ footer p{color:var(--mut2)}
     <article class="painel" id="natal">
       <div class="txt">
         <div class="n" aria-hidden="true">08</div>
+        <div class="mono kicker">Projeto 08 de 08</div>
         <h2>Natal de Ofertas</h2>
         <p class="lead">Game de telão para o programa especial: o participante escolhe os presentes e descobre na hora se ganhou.</p>
         <ul>
@@ -331,7 +350,7 @@ footer p{color:var(--mut2)}
     </article>
 
   </div>
-  <div class="contagem" aria-hidden="true"><span class="atual">01</span><span class="trilho"><i></i></span><span>08</span></div>
+  <div class="contagem" aria-hidden="true"><span class="atual">01</span><span class="trilho"><i></i></span><span>08</span><span class="rot">Oito projetos, gravação real</span></div>
 </div></section>
 
 <!-- programas acendendo -->
